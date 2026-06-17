@@ -17,7 +17,19 @@
 
 **技术栈：** Python, OpenCV, Tesseract OCR, NumPy
 
-### 2. Popart风格照片生成器
+### 2. 扑克牌自动识别与洗牌
+
+位于 [opencv_test2](./opencv_test2) 目录中，该项目使用霍夫直线检测从一张铺满扑克牌的照片中自动定位并提取 15 张卡牌，再随机洗牌重新排列成 5×3 矩阵。提供 simple / 基础 / advanced 三个版本。
+
+**主要功能：**
+- 霍夫直线检测自动定位卡牌边界（区分水平线 / 垂直线）
+- 智能合并相近平行线、补全缺失网格线，适应不规则排列
+- 边缘优化：自适应阈值 + 形态学去噪 + 轮廓裁剪
+- 标准化尺寸（200×280）后排列成 5×3 矩阵
+
+**技术栈：** Python, OpenCV, NumPy
+
+### 3. Popart风格照片生成器
 
 位于 [opencv_test4](./opencv_test4) 目录中，该项目可以将普通照片转换为Andy Warhol风格的波普艺术作品，生成2x3网格的多彩变体图像。
 
@@ -35,13 +47,17 @@
 .
 ├── opencv_test1/           # 数独识别与求解系统
 │   ├── sudoku-solver.py    # 主程序
-│   ├── opencv/             # OpenCV源码
-│   ├── cell_*.jpg          # 示例图像
+│   ├── opencv/samples/data/# 仅保留样例图 (sudoku.png)
 │   ├── output_*.jpg        # 处理过程中的输出图像
 │   └── README.md           # 项目详细说明
+├── opencv_test2/           # 扑克牌自动识别与洗牌
+│   ├── card_shuffle*.py    # 主程序 (simple / 基础 / advanced)
+│   ├── opencv/samples/data/# 仅保留样例图 (cards.png)
+│   ├── extracted_cards/    # 提取出的 15 张卡牌
+│   └── USAGE.txt           # 使用说明
 ├── opencv_test4/           # Popart风格照片生成器
 │   ├── popart_generator.py # 主程序
-│   ├── opencv/             # OpenCV源码
+│   ├── opencv/samples/data/# 仅保留样例图 (baboon.jpg)
 │   ├── baboon_popart.png   # 输出结果示例
 │   └── README.md           # 项目详细说明
 └── README.md               # 本文件
@@ -80,6 +96,10 @@ brew install tesseract
 # 运行数独识别与求解系统
 cd opencv_test1
 python sudoku-solver.py
+
+# 运行扑克牌自动识别与洗牌
+cd opencv_test2
+python card_shuffle_advanced.py   # 详见 USAGE.txt
 
 # 运行Popart风格照片生成器
 cd opencv_test4
